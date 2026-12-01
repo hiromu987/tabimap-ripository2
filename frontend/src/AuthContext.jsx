@@ -1,6 +1,12 @@
 // 「いまログインしている人」を、アプリ全体で共有するためのファイル（React Context）。
 // どの画面からでも const { user, logout } = useAuth(); で取り出せる。
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 import { api, getToken, setToken } from "./api.js";
 
 const AuthContext = createContext(null);
@@ -46,9 +52,16 @@ export function AuthProvider({ children }) {
     setUser(data.user);
   };
   const login = async (email, password) =>
-    finishLogin(await api("/auth/login", { method: "POST", body: { email, password } }));
+    finishLogin(
+      await api("/auth/login", { method: "POST", body: { email, password } }),
+    );
   const register = async (name, email, password) =>
-    finishLogin(await api("/auth/register", { method: "POST", body: { name, email, password } }));
+    finishLogin(
+      await api("/auth/register", {
+        method: "POST",
+        body: { name, email, password },
+      }),
+    );
 
   const logout = async () => {
     try {
@@ -66,7 +79,17 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, status, retry: check, login, register, logout, updateName }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        status,
+        retry: check,
+        login,
+        register,
+        logout,
+        updateName,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

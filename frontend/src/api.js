@@ -4,7 +4,9 @@ const TOKEN_KEY = "tabimap-token"; // ログイン用トークンをブラウザ
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY);
 export const setToken = (token) =>
-  token ? localStorage.setItem(TOKEN_KEY, token) : localStorage.removeItem(TOKEN_KEY);
+  token
+    ? localStorage.setItem(TOKEN_KEY, token)
+    : localStorage.removeItem(TOKEN_KEY);
 
 // 通信エラー用のエラー型。status（HTTPの番号）を持たせて、401のときだけログアウト扱いにできるようにする
 export class ApiError extends Error {
@@ -31,10 +33,17 @@ export async function api(path, { method = "GET", body } = {}) {
     });
   } catch {
     // ネット切断・サーバー停止など。status 0 として扱う
-    throw new ApiError("サーバーに接続できませんでした。通信状況を確認してください。", 0);
+    throw new ApiError(
+      "サーバーに接続できませんでした。通信状況を確認してください。",
+      0,
+    );
   }
 
   const data = await response.json().catch(() => null);
-  if (!response.ok) throw new ApiError(data?.message || "エラーが発生しました。", response.status);
+  if (!response.ok)
+    throw new ApiError(
+      data?.message || "エラーが発生しました。",
+      response.status,
+    );
   return data;
 }

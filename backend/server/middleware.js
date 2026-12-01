@@ -26,9 +26,17 @@ export const requireAuth = wrap(async (req, res, next) => {
       "WHERE sessions.token_hash = ? AND sessions.expires_at > NOW() LIMIT 1",
     [hashToken(match[1])],
   );
-  if (rows.length === 0) throw httpError(401, "ログインの有効期限が切れました。もう一度ログインしてください。");
+  if (rows.length === 0)
+    throw httpError(
+      401,
+      "ログインの有効期限が切れました。もう一度ログインしてください。",
+    );
 
-  req.user = { id: String(rows[0].id), name: rows[0].name, email: rows[0].email };
+  req.user = {
+    id: String(rows[0].id),
+    name: rows[0].name,
+    email: rows[0].email,
+  };
   req.tokenHash = rows[0].token_hash; // ログアウト時にこのセッションを消すために保持
   next();
 });

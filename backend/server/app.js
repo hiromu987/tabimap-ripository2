@@ -36,12 +36,9 @@ app.use((error, req, res, next) => {
   console.error(error);
   const status = Number(error.status || 500);
   // 500系は内部情報を隠し、400系（入力ミスなど）はメッセージをそのまま返す
-  res
-    .status(status)
-    .json({
-      message:
-        status >= 500 ? "サーバーでエラーが発生しました。" : error.message,
-    });
+  res.status(status).json({
+    message: status >= 500 ? "サーバーでエラーが発生しました。" : error.message,
+  });
 });
 
 export default app;

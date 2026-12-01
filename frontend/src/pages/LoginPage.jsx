@@ -46,23 +46,54 @@ export default function LoginPage() {
     <Screen>
       <div className="px-7 pb-10 pt-16">
         <div className="text-center">
-          <h1 className="text-4xl font-bold tracking-tight text-brand">tabimap</h1>
+          <h1 className="text-4xl font-bold tracking-tight text-brand">
+            tabimap
+          </h1>
           <p className="mt-3 text-sm text-sub">旅の記録を、地図に残そう。</p>
         </div>
 
         <form onSubmit={submit} className="mt-10 space-y-4">
           {isRegister && (
             <div>
-              <label htmlFor="name" className="mb-1.5 block text-sm font-medium">名前</label>
-              <input id="name" className={inputClass} value={name} onChange={(e) => setName(e.target.value)} maxLength={80} required placeholder="例：たび太郎" />
+              <label
+                htmlFor="name"
+                className="mb-1.5 block text-sm font-medium"
+              >
+                名前
+              </label>
+              <input
+                id="name"
+                className={inputClass}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                maxLength={80}
+                required
+                placeholder="例：たび太郎"
+              />
             </div>
           )}
           <div>
-            <label htmlFor="email" className="mb-1.5 block text-sm font-medium">メールアドレス</label>
-            <input id="email" type="email" autoComplete="email" className={inputClass} value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="you@example.com" />
+            <label htmlFor="email" className="mb-1.5 block text-sm font-medium">
+              メールアドレス
+            </label>
+            <input
+              id="email"
+              type="email"
+              autoComplete="email"
+              className={inputClass}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              placeholder="you@example.com"
+            />
           </div>
           <div>
-            <label htmlFor="password" className="mb-1.5 block text-sm font-medium">パスワード</label>
+            <label
+              htmlFor="password"
+              className="mb-1.5 block text-sm font-medium"
+            >
+              パスワード
+            </label>
             <input
               id="password"
               type="password"
@@ -85,7 +116,11 @@ export default function LoginPage() {
 
         <p className="mt-6 text-center text-sm text-sub">
           {isRegister ? "アカウントをお持ちの方は" : "はじめての方は"}
-          <button type="button" onClick={switchMode} className="ml-1 font-bold text-brand">
+          <button
+            type="button"
+            onClick={switchMode}
+            className="ml-1 font-bold text-brand"
+          >
             {isRegister ? "ログイン" : "新規登録"}
           </button>
         </p>

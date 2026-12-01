@@ -10,7 +10,10 @@ const pool = mysql.createPool({
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME || "tabimap",
   // クラウドDBは暗号化(TLS)接続が必須。DB_SSL=false のときだけ暗号化なし（自分のPCのMySQL用）
-  ssl: process.env.DB_SSL === "false" ? undefined : { minVersion: "TLSv1.2", rejectUnauthorized: true },
+  ssl:
+    process.env.DB_SSL === "false"
+      ? undefined
+      : { minVersion: "TLSv1.2", rejectUnauthorized: true },
   waitForConnections: true,
   connectionLimit: 3, // サーバーレスは関数ごとに接続するので、少なめにしてDBを守る
   charset: "utf8mb4",

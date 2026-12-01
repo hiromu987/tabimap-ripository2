@@ -2,7 +2,12 @@
 //   ・onChange を渡す → 地図をタップしてピンを置ける「入力用」（投稿作成・編集画面）
 //   ・onChange なし   → ピンを表示するだけの「閲覧用」（詳細画面）
 // value は { latitude, longitude } または null（ピンなし）。
-import { CircleMarker, MapContainer, TileLayer, useMapEvents } from "react-leaflet";
+import {
+  CircleMarker,
+  MapContainer,
+  TileLayer,
+  useMapEvents,
+} from "react-leaflet";
 
 const JAPAN_CENTER = [36.2048, 138.2529]; // ピンが無いときに最初に映す場所（日本全体）
 
@@ -21,8 +26,16 @@ export default function PostMap({ value, onChange, height = 260 }) {
 
   return (
     // isolate：地図内部の重なり順がヘッダーやナビを突き抜けないようにする
-    <div className="isolate overflow-hidden rounded-2xl border border-line" style={{ height }}>
-      <MapContainer center={center} zoom={value ? 13 : 5} scrollWheelZoom={false} style={{ height: "100%", width: "100%" }}>
+    <div
+      className="isolate overflow-hidden rounded-2xl border border-line"
+      style={{ height }}
+    >
+      <MapContainer
+        center={center}
+        zoom={value ? 13 : 5}
+        scrollWheelZoom={false}
+        style={{ height: "100%", width: "100%" }}
+      >
         <TileLayer
           url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
           maxZoom={19}
@@ -34,7 +47,12 @@ export default function PostMap({ value, onChange, height = 260 }) {
           <CircleMarker
             center={[value.latitude, value.longitude]}
             radius={10}
-            pathOptions={{ color: "#ffffff", weight: 3, fillColor: "#287ef0", fillOpacity: 1 }}
+            pathOptions={{
+              color: "#ffffff",
+              weight: 3,
+              fillColor: "#287ef0",
+              fillOpacity: 1,
+            }}
           />
         )}
       </MapContainer>

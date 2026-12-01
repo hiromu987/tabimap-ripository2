@@ -40,27 +40,56 @@ export default function PostDetailPage() {
       <Header
         title="記録の詳細"
         back="/"
-        right={post && <Link to={`/posts/${post.id}/edit`} className="pr-2 text-sm font-bold text-brand">編集</Link>}
+        right={
+          post && (
+            <Link
+              to={`/posts/${post.id}/edit`}
+              className="pr-2 text-sm font-bold text-brand"
+            >
+              編集
+            </Link>
+          )
+        }
       />
       <main className="space-y-5 p-4">
         {error && <p className={errorClass}>{error}</p>}
-        {!post && !error && <p className="py-10 text-center text-sm text-sub">読み込み中...</p>}
+        {!post && !error && (
+          <p className="py-10 text-center text-sm text-sub">読み込み中...</p>
+        )}
 
         {post && (
           <>
             <section>
               <p className="text-xs text-sub">{formatDate(post.visitedOn)}</p>
-              <h2 className="mt-1 text-xl font-bold leading-snug">{post.title}</h2>
-              {post.placeName && <p className="mt-2 text-sm text-brand">⌖ {post.placeName}</p>}
+              <h2 className="mt-1 text-xl font-bold leading-snug">
+                {post.title}
+              </h2>
+              {post.placeName && (
+                <p className="mt-2 text-sm text-brand">⌖ {post.placeName}</p>
+              )}
             </section>
 
             {/* whitespace-pre-wrap：メモの改行をそのまま表示する */}
-            {post.body && <p className="whitespace-pre-wrap text-[15px] leading-relaxed">{post.body}</p>}
+            {post.body && (
+              <p className="whitespace-pre-wrap text-[15px] leading-relaxed">
+                {post.body}
+              </p>
+            )}
 
             {/* ピンがある記録だけ地図を表示（onChangeを渡さない＝閲覧専用） */}
-            {post.latitude !== null && <PostMap value={{ latitude: post.latitude, longitude: post.longitude }} height={240} />}
+            {post.latitude !== null && (
+              <PostMap
+                value={{ latitude: post.latitude, longitude: post.longitude }}
+                height={240}
+              />
+            )}
 
-            <button type="button" className={dangerButton} onClick={remove} disabled={deleting}>
+            <button
+              type="button"
+              className={dangerButton}
+              onClick={remove}
+              disabled={deleting}
+            >
               {deleting ? "削除中..." : "この記録を削除する"}
             </button>
           </>
