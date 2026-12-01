@@ -49,9 +49,9 @@ export default function BottomNav() {
       <Link
         to="/posts/new"
         aria-label="投稿作成"
-        className="flex flex-1 justify-center pb-1.5"
+        className="flex flex-1 justify-center pb-2"
       >
-        <span className="-mt-5 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-3xl font-light text-white shadow-lg shadow-brand/40">
+        <span className="-mt-2 flex h-11 w-11 items-center justify-center rounded-full bg-brand text-2xl font-light text-white shadow-lg shadow-brand/30">
           +
         </span>
       </Link>
