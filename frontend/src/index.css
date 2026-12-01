@@ -1,0 +1,21 @@
+/* 全体のスタイル。Tailwind CSS v4 を読み込み、アプリ共通の色とフォントを登録する。 */
+@import "tailwindcss";
+
+/* @theme に色を登録すると、bg-brand / text-ink / border-line のようにクラスとして使える */
+@theme {
+  --color-brand: #287ef0;       /* メインの青（ボタン・リンク・ピン） */
+  --color-brand-dark: #1f66c4;  /* ボタンを押したときの濃い青 */
+  --color-ink: #263b59;         /* 文字の基本色 */
+  --color-sub: #6b7f9c;         /* 補足文字のグレー青 */
+  --color-line: #e3eaf3;        /* 区切り線・枠線 */
+  --color-mist: #edf3fa;        /* 画面の外側の背景 */
+  --font-sans: "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-mist);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent; /* スマホでタップ時の灰色の点滅を消す */
+  }
+}
